@@ -29,8 +29,7 @@ const Header: React.FC = () => {
                     gap: '10px',
                     letterSpacing: '1px'
                 }}>
-                    <span style={{ border: '2px solid var(--primary)', padding: '2px 8px', borderRadius: '4px' }}>SKY</span>
-                    <span style={{ color: 'var(--primary)' }}>RIX</span>
+                    <img src="/logo.svg" alt="Skyrix Logo" style={{ width: '200px' }} />
                 </Link>
                 <nav style={{ display: 'flex', gap: '32px' }}>
                     <Link href="#platform" style={{ color: 'var(--silver)', textDecoration: 'none', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', transition: 'all 0.3s' }}>Platform</Link>
