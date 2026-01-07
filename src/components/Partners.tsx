@@ -8,46 +8,65 @@ const Partners: React.FC = () => {
     ];
 
     return (
-        <section className="container partners-container" style={{ textAlign: 'center', marginBottom: '120px', overflow: 'hidden', position: 'relative' }}>
-            <div className="mono" style={{ marginBottom: '40px', color: 'var(--primary)' }}>Trusted Integrations</div>
-
-            <div className="marquee-wrapper" style={{ display: 'flex', width: '100%', overflow: 'hidden' }}>
+        <section className="partners-section" style={{ margin: '40px 0', overflow: 'hidden' }}>
+            <div className="marquee-container" style={{
+                position: 'relative',
+                background: '#000', // Чистый черный для идеального Color Dodge
+                padding: '25px 0',
+                display: 'flex',
+                alignItems: 'center',
+                // Маска для затухания по краям
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)'
+            }}>
+                {/* 1. Единственная строка имен */}
                 <div className="marquee-content" style={{
                     display: 'flex',
-                    gap: '80px',
-                    animation: 'scroll 30s linear infinite',
-                    padding: '20px 0'
+                    gap: '100px',
+                    animation: 'scroll 60s linear infinite',
                 }}>
                     {[...partners, ...partners].map((p, i) => (
                         <div key={i} className="partner-item" style={{
-                            fontSize: '28px',
+                            fontSize: '24px',
                             fontWeight: 900,
-                            color: 'var(--text-muted)',
+                            color: '#222', // Тускло-серый, почти сливающийся с черным
                             letterSpacing: '4px',
                             whiteSpace: 'nowrap',
-                            opacity: 0.4,
-                            transition: 'all 0.3s'
-                        }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.opacity = '1';
-                                e.currentTarget.style.color = 'var(--primary)';
-                                e.currentTarget.style.textShadow = '0 0 20px var(--primary)';
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.opacity = '0.4';
-                                e.currentTarget.style.color = 'var(--text-muted)';
-                                e.currentTarget.style.textShadow = 'none';
-                            }}
-                        >
+                            textTransform: 'uppercase'
+                        }}>
                             {p}
                         </div>
                     ))}
                 </div>
-            </div>
 
-            {/* Fades */}
-            <div className="fade-edge fade-left" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '150px', zIndex: 2, pointerEvents: 'none', background: 'linear-gradient(to right, var(--bg-deep), transparent)' }} />
-            <div className="fade-edge fade-right" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, width: '150px', zIndex: 2, pointerEvents: 'none', background: 'linear-gradient(to left, var(--bg-deep), transparent)' }} />
+                {/* 2. Слой "Прожектор" (Color Dodge) */}
+                {/* Этот слой подсвечивает ТОЛЬКО буквы, проходящие через центр */}
+                <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    background: 'radial-gradient(circle at center, var(--primary) 0%, transparent 60%)',
+                    pointerEvents: 'none',
+                    mixBlendMode: 'color-dodge',
+                    zIndex: 5
+                }} />
+
+                {/* Дополнительный легкий блик для объема букв */}
+                <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    background: 'radial-gradient(circle at center, rgba(255, 140, 0, 0.3) 0%, transparent 50%)',
+                    pointerEvents: 'none',
+                    mixBlendMode: 'screen',
+                    zIndex: 6,
+                    opacity: 0.4
+                }} />
+            </div>
         </section>
     );
 };
